@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mood Journal</title>
+<style>
+  body { font-family: Arial; background: #111; color: #fff; padding: 40px; text-align: center; }
+  select, button { padding: 10px; margin: 10px; font-size: 18px; }
+  #entries { margin-top: 30px; }
+  .entry { background: #222; padding: 15px; margin: 10px auto; max-width: 400px; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>🌈 Mood Journal</h1>
+<select id="mood">
+  <option>😊 Happy</option>
+  <option>😐 Neutral</option>
+  <option>😢 Sad</option>
+  <option>😠 Angry</option>
+</select>
+<textarea id="note" placeholder="How was your day?"></textarea><br>
+<button onclick="saveEntry()">Save Entry</button>
+<div id="entries"></div>
+
+<script>
+let entries = [];
+function saveEntry() {
+  const mood = document.getElementById('mood').value;
+  const note = document.getElementById('note').value.trim();
+  if (!note) return;
+  entries.unshift({mood, note, date: new Date().toLocaleDateString()});
+  renderEntries();
+  document.getElementById('note').value = '';
+}
+function renderEntries() {
+  const div = document.getElementById('entries');
+  div.innerHTML = entries.map(e => `
+    <div class="entry">
+      <strong>${e.date} ${e.mood}</strong><br>${e.note}
+    </div>
+  `).join('');
+}
+</script>
+</body>
+</html>
